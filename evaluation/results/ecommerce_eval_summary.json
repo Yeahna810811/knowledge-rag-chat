@@ -1,0 +1,36 @@
+{
+  "retrieval_ab": {
+    "bm25_baseline": {
+      "n": 40,
+      "hit_at_1": 0.9,
+      "hit_at_3": 0.95,
+      "mrr": 0.925,
+      "hit1_count": 36,
+      "rank_hist": {
+        "0": 2,
+        "1": 36,
+        "2": 2
+      }
+    },
+    "hybrid": {
+      "n": 40,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "hit1_count": 40,
+      "rank_hist": {
+        "1": 40
+      }
+    }
+  },
+  "end2end": {
+    "n": 100,
+    "tool_call_accuracy": 1.0,
+    "faithfulness": 1.0,
+    "relevance": 1.0,
+    "safe_refusal": 1.0,
+    "overall_correct": 1.0
+  },
+  "failed_cases": [],
+  "benchmark_size": 100
+}

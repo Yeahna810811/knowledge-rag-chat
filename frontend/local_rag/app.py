@@ -47,8 +47,8 @@ def create_app() -> FastAPI:
             knowledge_service.close()
 
     app = FastAPI(
-        title="知识库 RAG 多 Agent 问答平台",
-        description="文档上传、多 Agent 调度、RAG/普通对话双模式、LangSmith 可观测",
+        title="电商智能导购与售后 Agent 平台",
+        description="商品混合检索、订单状态查询、售后政策问答、SSE 流式推理、Redis 缓存降级",
         version="2.0",
         docs_url="/docs",
         redoc_url=None,

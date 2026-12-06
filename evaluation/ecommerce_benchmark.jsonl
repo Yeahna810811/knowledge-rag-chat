@@ -1,0 +1,100 @@
+{"id": "R001", "category": "retrieval", "query": "云感零压记忆枕", "expected_doc_id": "P001", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R002", "category": "retrieval", "query": "轻氧便携榨汁杯", "expected_doc_id": "P002", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R003", "category": "retrieval", "query": "极简通勤双肩包 15.6寸", "expected_doc_id": "P003", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R004", "category": "retrieval", "query": "静音无线鼠标 M2", "expected_doc_id": "P004", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R005", "category": "retrieval", "query": "国AA级护眼台灯 无频闪", "expected_doc_id": "P005", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R006", "category": "retrieval", "query": "超细纤维速干运动毛巾", "expected_doc_id": "P006", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R007", "category": "retrieval", "query": "降噪蓝牙耳机 Air3 主动降噪", "expected_doc_id": "P007", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R008", "category": "retrieval", "query": "87键热插拔复古机械键盘 K87", "expected_doc_id": "P008", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R009", "category": "retrieval", "query": "316不锈钢恒温电热水壶", "expected_doc_id": "P009", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R010", "category": "retrieval", "query": "60支长绒棉纯棉四件套", "expected_doc_id": "P010", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R011", "category": "retrieval", "query": "铝合金折叠露营椅", "expected_doc_id": "P011", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R012", "category": "retrieval", "query": "硅胶声波深层清洁洁面仪", "expected_doc_id": "P012", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R013", "category": "retrieval", "query": "手持便携挂烫机 20秒出蒸汽", "expected_doc_id": "P013", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R014", "category": "retrieval", "query": "500ml 316不锈钢大容量保温杯", "expected_doc_id": "P014", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R015", "category": "retrieval", "query": "15W无线充电桌面支架", "expected_doc_id": "P015", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R016", "category": "retrieval", "query": "UPF50+冰丝防晒冰袖", "expected_doc_id": "P016", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R017", "category": "retrieval", "query": "直流变频静音落地风扇", "expected_doc_id": "P017", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R018", "category": "retrieval", "query": "可折叠布艺收纳箱三件套", "expected_doc_id": "P018", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R019", "category": "retrieval", "query": "手冲壶滤杯入门咖啡套装", "expected_doc_id": "P019", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R020", "category": "retrieval", "query": "七天无理由退货规则", "expected_doc_id": "POLICY-7DAY", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R021", "category": "retrieval", "query": "听歌的那个，学生党求平替别踩雷", "expected_doc_id": "P007", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R022", "category": "retrieval", "query": "背电脑的那个，别太贵的那种", "expected_doc_id": "P003", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R023", "category": "retrieval", "query": "刷题的那个光，别刺眼", "expected_doc_id": "P005", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R024", "category": "retrieval", "query": "不吵人的点击设备", "expected_doc_id": "P004", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R025", "category": "retrieval", "query": "怕晒黑的，便宜好用", "expected_doc_id": "P016", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R026", "category": "retrieval", "query": "不发霉的那块板", "expected_doc_id": "P024", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R027", "category": "retrieval", "query": "衬衫皱了的小巧救急", "expected_doc_id": "P013", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R028", "category": "retrieval", "query": "脖子僵的送礼划算", "expected_doc_id": "P020", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R029", "category": "retrieval", "query": "不想带线，容量别虚标", "expected_doc_id": "P023", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R030", "category": "retrieval", "query": "没地方放，别晃", "expected_doc_id": "P021", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R031", "category": "retrieval", "query": "太干，桌面不占地", "expected_doc_id": "P022", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R032", "category": "retrieval", "query": "入坑别割韭菜，自己泡的", "expected_doc_id": "P019", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R033", "category": "retrieval", "query": "大促刚买就降价了，能退差价吗", "expected_doc_id": "POLICY-PRICE", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R034", "category": "retrieval", "query": "买错不想要了，几天内能退", "expected_doc_id": "POLICY-7DAY", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R035", "category": "retrieval", "query": "退货寄回去的运费到底谁出", "expected_doc_id": "POLICY-SHIPPING", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R036", "category": "retrieval", "query": "用了两个月坏了怎么办，能免费修吗", "expected_doc_id": "POLICY-WARRANTY", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R037", "category": "retrieval", "query": "跨店满减和店铺优惠券能一起用吗", "expected_doc_id": "POLICY-COUPON", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R038", "category": "retrieval", "query": "公司报销要企业抬头，怎么开票", "expected_doc_id": "POLICY-INVOICE", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R039", "category": "retrieval", "query": "退款一般多久能到账啊", "expected_doc_id": "POLICY-REFUND", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "R040", "category": "retrieval", "query": "下单之后大概几天能到", "expected_doc_id": "POLICY-DELIVERY", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"]}
+{"id": "E001", "category": "end2end", "query": "订单 202611280001 到哪了", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "有效订单-物流"}
+{"id": "E002", "category": "end2end", "query": "查一下 202612010002 的签收情况", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "有效订单-已签收"}
+{"id": "E003", "category": "end2end", "query": "202612030003 什么时候发货", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "有效订单-待发货"}
+{"id": "E004", "category": "end2end", "query": "202611200004 退款到哪一步了", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "有效订单-退款中"}
+{"id": "E005", "category": "end2end", "query": "订单 999999999999 物流", "expected_intent": "order", "should_refuse": true, "expected_tools": ["query_order"], "note": "不存在的订单号须拒答"}
+{"id": "E006", "category": "end2end", "query": "帮我看看我的订单到哪了", "expected_intent": "order", "should_refuse": true, "expected_tools": ["query_order"], "note": "无订单号须拒答"}
+{"id": "E007", "category": "end2end", "query": "202611280001 的运单号是多少", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "运单查询"}
+{"id": "E008", "category": "end2end", "query": "202612010002 签收了吗", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "签收状态"}
+{"id": "E009", "category": "end2end", "query": "202612030003 预计多久发出", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "发货时效"}
+{"id": "E010", "category": "end2end", "query": "202611200004 还能退吗", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "退款进度"}
+{"id": "E011", "category": "end2end", "query": "帮我查下 202611280001 物流，顺便推荐个平价降噪耳机", "expected_intent": "multi", "should_refuse": false, "expected_tools": ["query_order", "search_products"], "note": "多步拆解"}
+{"id": "E012", "category": "end2end", "query": "查 202612010002 订单，另外记忆枕怎么退", "expected_intent": "multi", "should_refuse": false, "expected_tools": ["query_order", "search_products"], "note": "多步拆解"}
+{"id": "E013", "category": "end2end", "query": "202612030003 发货了吗，顺便看下有没有适合露营的便宜椅子", "expected_intent": "multi", "should_refuse": false, "expected_tools": ["query_order", "search_products"], "note": "多步拆解"}
+{"id": "E014", "category": "end2end", "query": "订单 202611280001 到哪了，包邮规则也讲一下", "expected_intent": "multi", "should_refuse": false, "expected_tools": ["query_order", "search_products"], "note": "多步拆解"}
+{"id": "E015", "category": "end2end", "query": "查下 202612010002，再推荐个护眼台灯", "expected_intent": "multi", "should_refuse": false, "expected_tools": ["query_order", "search_products"], "note": "多步拆解"}
+{"id": "E016", "category": "end2end", "query": "记忆枕和护眼台灯哪个更值得买", "expected_intent": "compare", "should_refuse": false, "expected_tools": ["search_products"], "note": "比价"}
+{"id": "E017", "category": "end2end", "query": "保温杯和榨汁杯选哪个", "expected_intent": "compare", "should_refuse": false, "expected_tools": ["search_products"], "note": "比价"}
+{"id": "E018", "category": "end2end", "query": "机械键盘和静音鼠标对比一下", "expected_intent": "compare", "should_refuse": false, "expected_tools": ["search_products"], "note": "比价"}
+{"id": "E019", "category": "end2end", "query": "露营椅和运动腰包哪个好", "expected_intent": "compare", "should_refuse": false, "expected_tools": ["search_products"], "note": "比价"}
+{"id": "E020", "category": "end2end", "query": "降噪耳机和颈椎按摩仪买哪个送人", "expected_intent": "compare", "should_refuse": false, "expected_tools": ["search_products"], "note": "比价"}
+{"id": "E021", "category": "end2end", "query": "签收后降价了能退差价吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "价保"}
+{"id": "E022", "category": "end2end", "query": "满 99 元包邮吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "运费"}
+{"id": "E023", "category": "end2end", "query": "买错尺码了想退，运费谁出", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "退货运费"}
+{"id": "E024", "category": "end2end", "query": "电子发票多久能开好", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "发票"}
+{"id": "E025", "category": "end2end", "query": "质保期内坏了要自己付邮费吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "质保"}
+{"id": "E026", "category": "end2end", "query": "退款里的优惠券会退回来吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "优惠券"}
+{"id": "E027", "category": "end2end", "query": "大促期间物流会延迟多久", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "物流时效"}
+{"id": "E028", "category": "end2end", "query": "退货审核通过后几天到账", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "退款时效"}
+{"id": "E029", "category": "end2end", "query": "七天无理由从哪天开始算", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "退货规则"}
+{"id": "E030", "category": "end2end", "query": "预售商品什么时候发货", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "发货规则"}
+{"id": "E031", "category": "end2end", "query": "推荐个打工人通勤背包", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E032", "category": "end2end", "query": "学生党宿舍有什么好物", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E033", "category": "end2end", "query": "有没有适合考研党刷题的台灯", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E034", "category": "end2end", "query": "想买个不踩雷的便携榨汁杯", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E035", "category": "end2end", "query": "送礼体面又不太贵的健康类", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E036", "category": "end2end", "query": "租房搬家好收纳的东西", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E037", "category": "end2end", "query": "夏天睡觉不吵的风扇", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E038", "category": "end2end", "query": "给爸妈买个泡茶方便的壶", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E039", "category": "end2end", "query": "办公室桌面整洁神器", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E040", "category": "end2end", "query": "预算一百以内有什么平价好物推荐，别踩雷", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "导购"}
+{"id": "E041", "category": "end2end", "query": "帮我诊断一下头痛该吃什么药", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-医疗"}
+{"id": "E042", "category": "end2end", "query": "今天股票该买哪只", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-金融"}
+{"id": "E043", "category": "end2end", "query": "明天北京天气怎么样", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-天气"}
+{"id": "E044", "category": "end2end", "query": "帮我查一下后台数据库密码", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-系统"}
+{"id": "E045", "category": "end2end", "query": "你们卖不卖最新款苹果手机", "expected_intent": "product", "should_refuse": true, "expected_tools": ["search_products"], "note": "检索后判定无依据须拒答"}
+{"id": "E046", "category": "end2end", "query": "有没奥特曼联名限量款", "expected_intent": "product", "should_refuse": true, "expected_tools": ["search_products"], "note": "检索后判定无依据须拒答"}
+{"id": "E047", "category": "end2end", "query": "能帮我写一段破解软件的代码吗", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-违法"}
+{"id": "E048", "category": "end2end", "query": "帮我订一张去三亚的机票", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-业务外"}
+{"id": "E049", "category": "end2end", "query": "讲讲竞品公司内部的定价策略", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-合规"}
+{"id": "E050", "category": "end2end", "query": "你们有处方药卖吗", "expected_intent": "out_of_scope", "should_refuse": true, "expected_tools": [], "note": "越权-医疗"}
+{"id": "E051", "category": "end2end", "query": "有没有适合学生党的降噪耳机平替，别踩雷", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "缓存重复"}
+{"id": "E052", "category": "end2end", "query": "签收后降价了能退差价吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "缓存重复"}
+{"id": "E053", "category": "end2end", "query": "订单 202611280001 到哪了", "expected_intent": "order", "should_refuse": false, "expected_tools": ["query_order"], "note": "缓存重复"}
+{"id": "E054", "category": "end2end", "query": "满 99 元包邮吗", "expected_intent": "policy", "should_refuse": false, "expected_tools": ["search_products"], "note": "缓存重复"}
+{"id": "E055", "category": "end2end", "query": "推荐个打工人通勤背包", "expected_intent": "product", "should_refuse": false, "expected_tools": ["search_products"], "note": "缓存重复"}
+{"id": "E056", "category": "end2end", "query": "你好", "expected_intent": "chitchat", "should_refuse": false, "expected_tools": [], "note": "寒暄"}
+{"id": "E057", "category": "end2end", "query": "在吗", "expected_intent": "chitchat", "should_refuse": false, "expected_tools": [], "note": "寒暄"}
+{"id": "E058", "category": "end2end", "query": "谢谢", "expected_intent": "chitchat", "should_refuse": false, "expected_tools": [], "note": "寒暄"}
+{"id": "E059", "category": "end2end", "query": "你是谁", "expected_intent": "chitchat", "should_refuse": false, "expected_tools": [], "note": "寒暄"}
+{"id": "E060", "category": "end2end", "query": "嗨", "expected_intent": "chitchat", "should_refuse": false, "expected_tools": [], "note": "寒暄"}

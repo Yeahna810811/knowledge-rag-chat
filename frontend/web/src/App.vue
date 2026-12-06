@@ -10,14 +10,14 @@
           </svg>
         </div>
         <div>
-          <h1>知识库 RAG 助手</h1>
-          <p class="sub">文档解析 · 语义检索 · 多 Agent 协同</p>
+          <h1>电商智能导购与售后助手</h1>
+          <p class="sub">混合检索 · 意图路由 · 多 Agent 协同</p>
         </div>
       </div>
       <div class="badges">
         <span class="badge">
           <i class="dot" :class="status?.vector_store_ready ? 'on' : ''"></i>
-          知识库 {{ status?.vector_store_ready ? "就绪" : "未初始化" }}
+          商品/政策索引 {{ status?.vector_store_ready ? "就绪" : "未初始化" }}
         </span>
         <span class="badge"><i class="dot on"></i>模型 {{ status?.chat_model || "…" }}</span>
         <span class="badge"><i class="dot"></i>会话 {{ status?.active_sessions ?? "…" }}</span>
@@ -31,7 +31,7 @@
         <section class="card">
           <h2 class="card-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-            文档入库
+            商品 / 售后资料入库
           </h2>
           <div
             class="upload"
@@ -46,7 +46,7 @@
             </div>
             <p class="upload-main">点击选择或拖拽文件</p>
             <p class="upload-hint">支持 TXT / PDF / DOCX / MD / CSV</p>
-            <p class="upload-note">上传后自动切片并建立向量索引</p>
+            <p class="upload-note">上传后自动切片并建立混合检索索引</p>
           </div>
           <input ref="fileInput" type="file" accept=".txt,.md,.pdf,.docx,.csv" class="hidden-input" @change="onUpload" :disabled="busy" />
           <p v-if="uploadTip" class="tip" :class="uploadOk ? 'ok' : 'err'">
@@ -79,11 +79,11 @@
           <button class="op" @click="onClearHistory" :disabled="busy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
             清空对话记忆
-            <span class="op-note">不删知识库</span>
+            <span class="op-note">不删资料</span>
           </button>
           <button class="op danger" @click="onResetKb" :disabled="busy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
-            清空知识库
+            清空资料索引
             <span class="op-note">不可恢复</span>
           </button>
         </section>
@@ -93,10 +93,10 @@
       <main class="chat">
         <div class="chat-head">
           <div class="mode-switch">
-            <button type="button" :class="{ active: mode === 'rag' }" @click="mode = 'rag'">RAG 知识库</button>
+            <button type="button" :class="{ active: mode === 'rag' }" @click="mode = 'rag'">商品检索 / 售后问答</button>
             <button type="button" :class="{ active: mode === 'chat' }" @click="mode = 'chat'">普通 AI 对话</button>
           </div>
-          <span class="mode-desc">{{ mode === "rag" ? "自动检索知识库，回答标注来源" : "直接调用大模型对话" }}</span>
+          <span class="mode-desc">{{ mode === "rag" ? "自动检索商品与售后资料，回答标注来源" : "直接调用大模型对话" }}</span>
         </div>
 
         <div ref="chatBox" class="chat-box">
@@ -104,8 +104,8 @@
             <div class="empty-ic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
             </div>
-            <p class="empty-t">向知识库提问，开始对话</p>
-            <p class="empty-d">回答将基于已上传的文档生成，并标注参考来源</p>
+            <p class="empty-t">向导购助手提问，开始对话</p>
+            <p class="empty-d">回答基于商品与售后资料生成，并标注参考来源</p>
           </div>
 
           <div v-for="(msg, idx) in messages" :key="idx" class="msg" :class="msg.role">
@@ -429,11 +429,11 @@ async function onClearHistory() {
 }
 
 async function onResetKb() {
-  if (!confirm("确认清空知识库向量索引？此操作不可恢复！")) return;
+  if (!confirm("确认清空商品与售后政策检索索引？此操作不可恢复！")) return;
   busy.value = true;
   try {
     await resetKnowledgeBase();
-    uploadTip.value = "知识库已清空";
+    uploadTip.value = "资料索引已清空";
     uploadOk.value = true;
     await refreshStatus();
   } catch (e) {

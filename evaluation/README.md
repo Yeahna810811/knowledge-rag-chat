@@ -1,6 +1,15 @@
-# RAG Evaluation
+# Evaluation
 
-本目录包含 `knowledge-rag-chat` 的 Retrieval Benchmark、统计显著性检验、Runtime Benchmark 和 End-to-End RAG 自动评测。
+> **电商场景的正式 Benchmark 在这里**：`ecommerce_benchmark.jsonl`（100 题）、
+> `build_ecommerce_benchmark.py`（题库生成）、`run_ecommerce_eval.py`（检索 A/B +
+> LLM-as-a-Judge 评测管线）、`ecommerce_report.md`（本机复现报告）。
+> 复现：`python evaluation/run_ecommerce_eval.py`，零第三方依赖。
+>
+> 本目录其余 `eval_dataset*.jsonl` 与 `evaluate_*.py` 属于工程基座阶段
+> （通用知识库 RAG）的历史评测资产，保留用于检索策略 A/B、显著性检验与
+> 性能回归验证，不代表「电商智能导购与售后 Agent 平台」的正式评测口径。
+
+本目录包含 Retrieval Benchmark、统计显著性检验、Runtime Benchmark 和 End-to-End 自动评测。
 
 正式项目结论以：
 

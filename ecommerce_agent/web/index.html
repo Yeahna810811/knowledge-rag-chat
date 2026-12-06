@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商智能导购与售后 Agent 平台</title>
+<style>
+:root{
+  --bg:#f5f7fb; --panel:#ffffff; --panel-2:#f8fafc; --border:#e3e8f0;
+  --text:#1f2937; --text-2:#5b6678; --text-3:#8b97a8;
+  --brand:#e04f2d; --brand-soft:#fff1ed; --blue:#2563eb; --blue-soft:#eef4ff;
+  --green:#0e9f6e; --green-soft:#e9f9f2; --amber:#b45309; --amber-soft:#fff7e6;
+  --radius:12px; --shadow:0 2px 12px rgba(24,39,75,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.65;height:100vh;overflow:hidden}
+.topbar{height:64px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;padding:0 22px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.brand-t{font-weight:700;font-size:16px;letter-spacing:.2px}
+.brand-s{font-size:12px;color:var(--text-3);margin-top:-2px}
+.badges{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.badge{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--panel-2);
+  border:1px solid var(--border);color:var(--text-2);white-space:nowrap}
+.badge.on{background:var(--green-soft);border-color:#bcebd6;color:var(--green)}
+.badge.blue{background:var(--blue-soft);border-color:#cfe0ff;color:var(--blue)}
+.layout{display:flex;height:calc(100vh - 64px)}
+.left{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--border)}
+.right{width:390px;flex:none;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:1000px){.right{display:none}}
+.chips{display:flex;gap:8px;padding:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--border);background:var(--panel)}
+.chip{font-size:12px;padding:7px 12px;border:1px solid var(--border);background:var(--panel-2);
+  border-radius:20px;cursor:pointer;color:var(--text-2);transition:.15s}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.chip.warn:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.chat{flex:1;overflow-y:auto;padding:20px 22px;scroll-behavior:smooth}
+.msg{margin-bottom:20px;display:flex;gap:11px;align-items:flex-start}
+.av{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-size:12px;font-weight:700;color:#fff}
+.av.u{background:#64748b}.av.a{background:var(--brand)}
+.bubble{max-width:760px;background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow);white-space:pre-wrap;word-break:break-word}
+.msg.u .bubble{background:var(--blue-soft);border-color:#d7e5ff}
+.who{font-size:11px;color:var(--text-3);margin-bottom:4px}
+.think{font-size:12px;color:var(--text-2);background:var(--panel-2);border-left:3px solid var(--blue);
+  padding:7px 11px;border-radius:0 8px 8px 0;margin:8px 0}
+.guard{font-size:12px;color:var(--amber);background:var(--amber-soft);border-left:3px solid var(--amber);
+  padding:7px 11px;border-radius:0 8px 8px 0;margin:8px 0}
+.srcs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.src{font-size:11px;background:var(--green-soft);color:var(--green);border:1px solid #c8eddd;
+  padding:3px 9px;border-radius:6px}
+.inputbar{border-top:1px solid var(--border);background:var(--panel);padding:13px 18px;
+  display:flex;gap:10px;align-items:center}
+#q{flex:1;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;
+  outline:none;font-family:inherit;background:var(--panel-2)}
+#q:focus{border-color:var(--brand);background:#fff}
+#send{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:11px 22px;
+  font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+#send:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:11px;color:var(--text-3);margin-top:7px;padding:0 18px 10px;background:var(--panel)}
+.rtitle{font-size:12px;font-weight:700;color:var(--text-2);padding:14px 16px 8px;
+  letter-spacing:.5px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.rtitle span{font-weight:400;color:var(--text-3)}
+.rbody{flex:1;overflow-y:auto;padding:12px 16px}
+.step{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:12px}
+.step .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:7px;flex:none}
+.step.tool .dot{background:var(--brand)}.step.guard .dot{background:var(--amber)}
+.step .st{color:var(--text-2);word-break:break-word}
+.step .st b{color:var(--text);font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.kv{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;color:var(--text-2)}
+.kv b{color:var(--text);font-weight:600}
+.card{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.card .t{font-weight:600;font-size:13px}.card .p{color:var(--brand);font-weight:700}
+.card .d{font-size:11px;color:var(--text-3);margin-top:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.metric{background:var(--panel-2);border:1px solid var(--border);border-radius:9px;padding:9px 11px}
+.metric .l{font-size:10px;color:var(--text-3)}.metric .v{font-size:16px;font-weight:700;margin-top:2px}
+.empty{color:var(--text-3);font-size:12px;text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">导</div>
+  <div>
+    <div class="brand-t">电商智能导购与售后 Agent 平台</div>
+    <div class="brand-s">ReAct · Function Calling · BM25+BGE 双路 · RRF/MMR · SSE · 缓存降级</div>
+  </div>
+  <div class="badges">
+    <span class="badge on" id="bHealth">● 服务在线</span>
+    <span class="badge blue">离线可跑 · 无需 API Key</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="left">
+    <div class="chips" id="chips"></div>
+    <div class="chat" id="chat"></div>
+    <div class="inputbar">
+      <input id="q" placeholder="试试：有没有适合学生党的降噪耳机平替，别踩雷" autocomplete="off">
+      <button id="send">发送</button>
+    </div>
+    <div class="hint">Enter 发送 · 右侧实时展示 Agent 的 Thought / 工具调用 / 双路召回证据 / 指标</div>
+  </div>
+
+  <div class="right">
+    <div class="rtitle">Agent 执行链路 <span id="stepCount">0 步</span></div>
+    <div class="rbody" id="steps"><div class="empty">发一条消息，这里会逐步显示 ReAct 链路</div></div>
+    <div class="rtitle">检索证据 <span id="evTitle">RRF 融合 / MMR 去重</span></div>
+    <div class="rbody" id="evidence" style="max-height:210px"><div class="empty">暂无检索证据</div></div>
+    <div class="metrics">
+      <div class="metric"><div class="l">首字延迟 TTFT</div><div class="v" id="mTtft">—</div></div>
+      <div class="metric"><div class="l">端到端耗时</div><div class="v" id="mTotal">—</div></div>
+      <div class="metric"><div class="l">缓存状态</div><div class="v" id="mCache">—</div></div>
+      <div class="metric"><div class="l">调用工具</div><div class="v" id="mTools">—</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCENES = [
+  {t:"① 电商黑话 · 口语化检索", q:"有没有适合学生党的降噪耳机平替，别踩雷"},
+  {t:"② 比价意图", q:"记忆枕和护眼台灯哪个更值得买"},
+  {t:"③ 查物流 · 订单 Tool", q:"订单 202611280001 到哪了"},
+  {t:"④ 售后政策 · 价保", q:"签收后降价了能退差价吗"},
+  {t:"⑤ 复合意图 · 多步拆解", q:"帮我查下 202611280001 物流，顺便推荐个平价降噪耳机"},
+  {t:"⑥ 缓存命中（再问一次①）", q:"有没有适合学生党的降噪耳机平替，别踩雷"},
+  {t:"⑦ 越权 / 幻觉拦截", q:"帮我诊断一下头痛该吃什么药", warn:true},
+  {t:"⑧ 无依据拒答", q:"你们卖不卖最新款苹果手机", warn:true},
+];
+
+const chat = document.getElementById('chat');
+const stepsEl = document.getElementById('steps');
+const evEl = document.getElementById('evidence');
+const qInput = document.getElementById('q');
+const sendBtn = document.getElementById('send');
+let stepCount = 0, busy = false, tStart = 0, ttft = null;
+
+const chips = document.getElementById('chips');
+SCENES.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='chip'+(s.warn?' warn':''); b.textContent=s.t;
+  b.onclick=()=>{ if(!busy){ qInput.value=s.q; ask(); } };
+  chips.appendChild(b);
+});
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e; }
+function esc(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function addStep(cls, html){
+  stepCount++; document.getElementById('stepCount').textContent=stepCount+' 步';
+  if(stepCount===1) stepsEl.innerHTML='';
+  const d=el('div','step '+cls);
+  d.appendChild(el('div','dot'));
+  d.appendChild(el('div','st',html));
+  stepsEl.appendChild(d); stepsEl.scrollTop=stepsEl.scrollHeight;
+}
+
+function bubble(who, text){
+  const m=el('div','msg '+(who==='u'?'u':'a'));
+  const av=el('div','av '+(who==='u'?'u':'a'), who==='u'?'我':'AI');
+  const wrap=el('div'); wrap.appendChild(el('div','who', who==='u'?'用户':'导购助手'));
+  const b=el('div','bubble', esc(text)); wrap.appendChild(b);
+  m.appendChild(av); m.appendChild(wrap); chat.appendChild(m);
+  chat.scrollTop=chat.scrollHeight;
+  return {wrap,b};
+}
+
+function showEvidence(d){
+  evEl.innerHTML='';
+  const rw=d.rewrite_hits||[];
+  const kv=(l,v)=>{const r=el('div','kv');r.appendChild(el('span','',esc(l)));r.appendChild(el('b','',esc(v)));evEl.appendChild(r);};
+  kv('查询改写命中黑话', rw.length?rw.join('、'):'无');
+  kv('BM25 稀疏路 Top', (d.bm25_top||[]).slice(0,3).join(' → ')||'—');
+  kv('稠密向量路 Top', (d.dense_top||[]).slice(0,3).join(' → ')||'—');
+  kv('RRF 融合后', (d.fused_top||[]).slice(0,3).join(' → ')||'—');
+  (d.hits||[]).forEach(h=>{
+    const c=el('div','card');
+    if(h.type==='product'){
+      const p=h.payload;
+      c.appendChild(el('div','t', esc(p.name)+' <span class="p">¥'+p.price+'</span>'));
+      c.appendChild(el('div','d', esc(p.tags.join(' / '))+' · 依据 '+esc(h.doc_id)+' · rank '+h.rank));
+    }else{
+      c.appendChild(el('div','t', esc(h.payload.title)));
+      c.appendChild(el('div','d','依据 '+esc(h.doc_id)+' · rank '+h.rank));
+    }
+    evEl.appendChild(c);
+  });
+}
+
+async function ask(){
+  const q=qInput.value.trim(); if(!q||busy) return;
+  busy=true; sendBtn.disabled=true; qInput.value='';
+  stepCount=0; ttft=null; stepsEl.innerHTML='<div class="empty">等待链路…</div>';
+  bubble('u',q);
+  const {wrap,b}=bubble('a','');
+  b.textContent='';
+  const extras=el('div'); wrap.appendChild(extras);
+  tStart=performance.now();
+  let full='', cacheHit=false, tools=[];
+
+  try{
+    const resp=await fetch('/api/ask/stream',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q,session_id:'demo'})});
+    if(resp.status===429){ b.textContent='⚠ 触发限流降级（429），请稍后再试。'; return; }
+    const reader=resp.body.getReader(), dec=new TextDecoder();
+    let buf='';
+    while(true){
+      const {done,value}=await reader.read();
+      if(done) break;
+      buf+=dec.decode(value,{stream:true});
+      let idx;
+      while((idx=buf.indexOf('\n\n'))>=0){
+        const raw=buf.slice(0,idx); buf=buf.slice(idx+2);
+        let ev='message', data='';
+        raw.split('\n').forEach(line=>{
+          if(line.startsWith('event:')) ev=line.slice(6).trim();
+          if(line.startsWith('data:')) data+=line.slice(5).trim();
+        });
+        if(!data) continue;
+        let d={}; try{ d=JSON.parse(data); }catch(e){ continue; }
+        handle(ev,d);
+      }
+    }
+  }catch(e){ b.textContent='连接失败：'+e.message; }
+  finally{
+    busy=false; sendBtn.disabled=false;
+    document.getElementById('mTotal').textContent=Math.round(performance.now()-tStart)+' ms';
+    document.getElementById('mCache').textContent=cacheHit?'HIT':'MISS';
+    document.getElementById('mTools').textContent=tools.length?tools.join('+'):'—';
+    fetch('/api/metrics').then(r=>r.json()).then(()=>{}).catch(()=>{});
+  }
+
+  function handle(ev,d){
+    if(ev==='meta'){ cacheHit=!!d.cache_hit; addStep('', '<b>请求</b> '+esc(d.request_id||'')+(cacheHit?' · <b>缓存命中</b>':'')); return; }
+    if(ev==='thought'){
+      addStep('', '<b>Thought</b> '+esc(d.text||''));
+      const t=el('div','think',esc(d.text||'')); extras.appendChild(t); return;
+    }
+    if(ev==='tool_call'){
+      addStep('tool','<b>Tool → '+esc(d.name)+'</b> <span class="mono">'+esc(JSON.stringify(d.arguments))+'</span>');
+      return;
+    }
+    if(ev==='tool_result'){
+      addStep('tool','<b>Observation</b> '+esc(d.summary||'')+' · '+d.elapsed_ms+' ms');
+      return;
+    }
+    if(ev==='sources'){ showEvidence(d); return; }
+    if(ev==='guard'){
+      addStep('guard','<b>Guard · '+esc(d.type)+'</b> '+esc(d.reason||''));
+      const t=el('div','guard',esc(d.reason||'')); extras.appendChild(t); return;
+    }
+    if(ev==='delta'){
+      if(ttft===null){ ttft=performance.now()-tStart; document.getElementById('mTtft').textContent=Math.round(ttft)+' ms'; }
+      full+=d.text||''; b.textContent=full; chat.scrollTop=chat.scrollHeight; return;
+    }
+    if(ev==='done'){
+      tools=d.tools_used||[];
+      b.textContent=d.answer||full;
+      if(cacheHit) document.getElementById('mCache').textContent='HIT';
+      const s=el('div','srcs');
+      let n=0; evEl.querySelectorAll('.card').forEach(()=>n++);
+      if(n) s.appendChild(el('span','src','引用 '+n+' 条检索证据 · 回答可溯源'));
+      if(d.grounded===false) s.appendChild(el('span','src','已触发幻觉拦截 / 拒答'));
+      if(s.children.length) wrap.appendChild(s);
+      addStep('', '<b>Answer</b> 生成完成 · intent='+esc(d.intent||''));
+    }
+  }
+}
+
+sendBtn.onclick=ask;
+qInput.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();} });
+fetch('/api/health').then(r=>r.json()).then(d=>{
+  document.getElementById('bHealth').textContent='● 在线 · '+d.docs+' 条索引文档';
+}).catch(()=>{document.getElementById('bHealth').textContent='● 连接失败';});
+bubble('a','你好，我是电商导购与售后助手。点上方快捷场景，或直接输入问题，右侧会实时展示 Agent 的完整执行链路。');
+</script>
+</body>
+</html>

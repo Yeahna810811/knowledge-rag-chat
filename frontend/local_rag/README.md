@@ -1,6 +1,12 @@
-# Local RAG Module
+# 生产工程栈（Backend Module）
 
-`frontend/local_rag` 是 `knowledge-rag-chat` 的核心 RAG 后端模块。
+> 本模块是「电商智能导购与售后 Agent 平台」的**生产后端**：FastAPI + LangChain +
+> BGE/FAISS + Redis + MySQL + 真 SSE + 可靠性/可观测性。需要安装
+> `requirements.txt` 并配置 `DASHSCOPE_API_KEY` 才能运行。
+> 断网 / 无 API Key 的现场演示请使用仓库根目录的 `python demo.py`（`ecommerce_agent/`）。
+> 完整工程细节见 `docs/ENGINEERING.md`。
+
+`frontend/local_rag` 是项目核心的检索与问答后端模块。
 
 主要技术：
 
