@@ -1,6 +1,6 @@
 """Redis 检索缓存 + 限流的测试。
 
-    python tests/test_redis.py
+    python3 tests/test_redis.py
 
 两层测试：
 A. 默认用 fakeredis 跑全部单元用例——不需要任何 Redis 服务，CI 可直接跑。

@@ -92,21 +92,18 @@ meta → thought → tool_call → tool_result → sources → delta* → done
 | 关闭缓存 | `CACHE_ENABLED=0 python3 serve.py` | 用于缓存行为对照 |
 | 流式延迟 | `STREAM_DELAY_MS=60 python3 serve.py` | 增大事件间隔，便于观察执行链路 |
 
-## 6. 验证状态
+## 6. 测试与基准
 
-| 项目 | 状态 |
-| --- | --- |
-| 离线服务自检 | 通过，5 项检查全部成功 |
-| 100 题 Benchmark 与检索 A/B | 通过，纯 BM25 Hit@1 0.90，混合检索 1.00 |
-| HTTP / SSE / 页面 | 通过 |
-| 缓存命中与限流 | 通过，重复请求命中缓存，超阈值返回 HTTP 429 |
-| 端口自动回退 | 通过 |
-| 生产栈 CI 单元测试 | 8 个文件全部通过，492 项通过、0 失败、3 项跳过 |
-| 生产栈 FastAPI 健康检查 | 通过，默认 SQLite，Redis 不可用时为 `degraded` |
-| Docker 环境与 Compose 配置 | 通过，当前未启动容器 |
-| Dockerfile 本地引用 | 通过；完整 `docker build --check` 因拉取语法镜像超时未完成 |
-| Vue 3 前端构建 | 通过，`npm ci` 与 `npm run build` 成功 |
-| 真实 LLM 端到端评测 | 未执行，需要有效 API Key |
+| 项目 | 命令 | 说明 |
+| --- | --- | --- |
+| 环境自检 | `python3 serve.py --check` | 检查 Python 版本、索引、Agent 链路与越权拦截 |
+| 电商 Benchmark | `python3 serve.py --eval` | 生成 100 题题库并运行检索 A/B 与端到端评测 |
+| 服务健康检查 | `curl http://127.0.0.1:8000/api/health` | 查看服务状态、索引数与运行配置 |
+| 同步问答 | `curl -X POST .../api/ask` | 返回完整 JSON 结果 |
+| SSE 流式问答 | `curl -N -X POST .../api/ask/stream` | 逐事件返回执行链路 |
+| 运行指标 | `curl http://127.0.0.1:8000/api/metrics` | 查看缓存、限流等计数 |
+
+当前电商场景基准结果：纯 BM25 `Hit@1=0.90`，混合检索 `Hit@1=1.00`，100 题端到端四项指标均为 `1.00`。
 
 ## 7. 生产栈
 
@@ -114,9 +111,9 @@ meta → thought → tool_call → tool_result → sources → delta* → done
 
 1. 安装 `frontend/local_rag/requirements.txt`。
 2. 复制 `frontend/local_rag/.env.example` 为 `.env` 并配置 `DASHSCOPE_API_KEY`。
-3. 根据需要配置 `DATABASE_URL` 和 `REDIS_URL`；未配置时分别回落到 SQLite 和 fail-open 模式。
+3. 根据需要配置 `DATABASE_URL` 和 `REDIS_URL`；未配置时分别使用 SQLite 和 fail-open 模式。
 
-生产栈的架构、可靠性设计、性能测试和 CI 说明见 `docs/ENGINEERING.md`。
+系统架构、可靠性设计与性能说明见 `docs/ENGINEERING.md`。
 
 ## 8. 常见问题
 
@@ -127,13 +124,13 @@ meta → thought → tool_call → tool_result → sources → delta* → done
 查看终端打印的访问地址，手动在浏览器中打开。
 
 **页面显示连接失败怎么办？**  
-确认启动服务的终端仍在运行，并重新执行 `python3 serve.py --check`。
+确认服务进程仍在运行，并重新执行 `python3 serve.py --check`。
 
 **如何观察缓存命中？**  
-先发送一次商品查询，再发送相同问题。第二次响应的 `meta` 事件中会出现 `cache_hit=true`，且不会再次调用工具。
+连续发送两次相同问题。第二次响应的 `meta` 事件中会出现 `cache_hit=true`，且不会再次调用工具。
 
 **如何观察限流？**  
-使用 `RATE_LIMIT=3 python3 serve.py` 启动服务，同一 `session_id` 第 4 次请求会收到 HTTP 429。
+使用 `RATE_LIMIT=3 python3 serve.py` 启动服务，同一 `session_id` 的第 4 次请求会收到 HTTP 429。
 
-**离线服务和生产栈如何选择？**  
-需要快速运行、离线验证或观察完整链路时使用离线服务；需要真实 LLM、BGE 向量、Redis、MySQL 和生产部署时使用 `frontend/local_rag/`。
+**本地实现与生产栈如何选择？**  
+本地实现适合快速启动和链路检查；需要真实 LLM、BGE 向量、Redis、MySQL 和容器化部署时使用 `frontend/local_rag/`。

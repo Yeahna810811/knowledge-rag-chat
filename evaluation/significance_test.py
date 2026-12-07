@@ -14,8 +14,8 @@
 - 否则 → 差异不显著，不应作为项目结论。
 
 用法：
-    python evaluation/significance_test.py
-    python evaluation/significance_test.py --dataset evaluation/eval_dataset_oral.jsonl
+    python3 evaluation/significance_test.py
+    python3 evaluation/significance_test.py --dataset evaluation/eval_dataset_oral.jsonl
 """
 
 from __future__ import annotations

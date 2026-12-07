@@ -10,7 +10,7 @@
 原始 30 个文件保留在 `ab_fix_vs_baseline/` 供复核。
 
 用法：
-    python evaluation/performance/aggregate_ab.py
+    python3 evaluation/performance/aggregate_ab.py
 """
 
 from __future__ import annotations

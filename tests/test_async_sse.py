@@ -1,6 +1,6 @@
 """阶段 3：Async I/O + True SSE 的测试。
 
-    python tests/test_async_sse.py
+    python3 tests/test_async_sse.py
 
 分三层，越靠下越接近真实链路：
 

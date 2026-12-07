@@ -15,8 +15,8 @@
 所以**入库/查询的相对量级可比**，绝对值会偏慢（生产有 torch 加速）。
 
 用法：
-    python evaluation/benchmark_runtime.py
-    python evaluation/benchmark_runtime.py --queries 200
+    python3 evaluation/benchmark_runtime.py
+    python3 evaluation/benchmark_runtime.py --queries 200
 """
 
 from __future__ import annotations

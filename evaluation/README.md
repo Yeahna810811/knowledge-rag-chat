@@ -1,30 +1,18 @@
 # Evaluation
 
-> **电商场景的正式 Benchmark 在这里**：`ecommerce_benchmark.jsonl`（100 题）、
-> `build_ecommerce_benchmark.py`（题库生成）、`run_ecommerce_eval.py`（检索 A/B +
-> LLM-as-a-Judge 评测管线）、`ecommerce_report.md`（本机复现报告）。
-> 复现：`python evaluation/run_ecommerce_eval.py`，零第三方依赖。
->
-> 本目录其余 `eval_dataset*.jsonl` 与 `evaluate_*.py` 属于工程基座阶段
-> （通用知识库 RAG）的历史评测资产，保留用于检索策略 A/B、显著性检验与
-> 性能回归验证，不代表「电商智能导购与售后 Agent 平台」的正式评测口径。
+本目录包含两类评测资产：
 
-本目录包含 Retrieval Benchmark、统计显著性检验、Runtime Benchmark 和 End-to-End 自动评测。
+- 电商 Agent 基准：`ecommerce_benchmark.jsonl`、`build_ecommerce_benchmark.py`、`run_ecommerce_eval.py` 与 `ecommerce_report.md`。
+- 通用 RAG 工程评测：检索策略 A/B、统计显著性检验、Runtime Benchmark、LLM-as-a-Judge 与历史结果归档。
 
-正式项目结论以：
+电商场景复现命令：
 
-```text
-evaluation/EVALUATION_AUDIT.md
+```bash
+python3 evaluation/build_ecommerce_benchmark.py
+python3 evaluation/run_ecommerce_eval.py
 ```
 
-和：
-
-```text
-evaluation/results/retrieval_final/
-evaluation/results/rag_final/
-```
-
-为准。
+通用 RAG 工程结论以 `EVALUATION_AUDIT.md` 和 `results/retrieval_final/`、`results/rag_final/` 为准。
 
 ---
 
@@ -91,7 +79,7 @@ evaluation/extended_noise/
 由：
 
 ```bash
-python evaluation/build_extended_corpus.py
+python3 evaluation/build_extended_corpus.py
 ```
 
 生成。
@@ -150,7 +138,7 @@ evaluation/evaluate_retrieval_ab.py
 正式命令：
 
 ```bash
-python evaluation/evaluate_retrieval_ab.py \
+python3 evaluation/evaluate_retrieval_ab.py \
   --dataset evaluation/eval_dataset_v3.jsonl \
   --dense localbge \
   --include-noise \
@@ -189,7 +177,7 @@ evaluation/significance_test.py
 运行：
 
 ```bash
-python evaluation/significance_test.py \
+python3 evaluation/significance_test.py \
   --dataset evaluation/eval_dataset_v3.jsonl \
   --rounds 10000
 ```
@@ -227,7 +215,7 @@ evaluation/benchmark_runtime.py
 运行：
 
 ```bash
-python evaluation/benchmark_runtime.py --queries 46
+python3 evaluation/benchmark_runtime.py --queries 46
 ```
 
 当前本地实验：
@@ -271,7 +259,7 @@ evaluation/evaluate_rag.py
 正式 BM25 评测：
 
 ```bash
-python evaluation/evaluate_rag.py \
+python3 evaluation/evaluate_rag.py \
   --retriever bm25 \
   --judge \
   --output-dir evaluation/results/rag_final
@@ -489,7 +477,7 @@ Ragas：
 
 ```bash
 pip install -r evaluation/requirements-eval.txt
-python evaluation/evaluate_with_ragas.py --limit 10
+python3 evaluation/evaluate_with_ragas.py --limit 10
 ```
 
 口语化问题数据集：
@@ -511,8 +499,8 @@ evaluation/evaluate_query_rewrite.py
 ## 14. 测试
 
 ```bash
-python tests/test_retrieval.py
-python tests/test_knowledge_retriever.py
+python3 tests/test_retrieval.py
+python3 tests/test_knowledge_retriever.py
 ```
 
 此前结果：

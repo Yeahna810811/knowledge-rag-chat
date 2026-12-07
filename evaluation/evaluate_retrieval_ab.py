@@ -20,9 +20,9 @@
 真实数字请用 --dense faiss 在有 DASHSCOPE_API_KEY 的环境重跑。
 
 用法：
-    python evaluation/evaluate_retrieval_ab.py --dense tfidf
-    python evaluation/evaluate_retrieval_ab.py --dense faiss      # 需要依赖和 Key
-    python evaluation/evaluate_retrieval_ab.py --sweep-weights    # 权重扫描
+    python3 evaluation/evaluate_retrieval_ab.py --dense tfidf
+    python3 evaluation/evaluate_retrieval_ab.py --dense faiss      # 需要依赖和 Key
+    python3 evaluation/evaluate_retrieval_ab.py --sweep-weights    # 权重扫描
 """
 
 from __future__ import annotations

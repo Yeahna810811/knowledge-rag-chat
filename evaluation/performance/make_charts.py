@@ -4,8 +4,8 @@
 某个分位数在 CSV 里是空值，图上就留空，不允许拿均值顶替。
 
 用法：
-    python evaluation/performance/make_charts.py
-    python evaluation/performance/make_charts.py \
+    python3 evaluation/performance/make_charts.py
+    python3 evaluation/performance/make_charts.py \
         --results-dir evaluation/performance/results
 """
 

@@ -13,7 +13,7 @@
 4. 可答题的 reference_answer 不能为空。
 
 用法：
-    python evaluation/build_v3_dataset.py
+    python3 evaluation/build_v3_dataset.py
 """
 
 from __future__ import annotations
@@ -84,8 +84,8 @@ def main() -> int:
     print(f"已写入: {OUTPUT}")
     print()
     print("下一步：")
-    print("  python evaluation/build_extended_corpus.py    # 用全量 evidence 重新剔除污染块")
-    print("  python evaluation/validate_noise_corpus.py     # 确认 0 污染")
+    print("  python3 evaluation/build_extended_corpus.py    # 用全量 evidence 重新剔除污染块")
+    print("  python3 evaluation/validate_noise_corpus.py     # 确认 0 污染")
     return 0
 
 

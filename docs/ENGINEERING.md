@@ -328,17 +328,17 @@ docker compose down -v   # 才会删除数据库 volume
 
 ```bash
 # 会话持久化测试（默认用临时 SQLite，不需要 MySQL）
-python tests/test_database.py
+python3 tests/test_database.py
 
 # 指向真实 MySQL 做集成测试（端口映射打开后用 3307）
 TEST_DATABASE_URL=mysql+pymysql://rag_user:rag_password@127.0.0.1:3307/knowledge_rag?charset=utf8mb4 \
-  python tests/test_database.py
+  python3 tests/test_database.py
 
 # 在容器网络内直接跑（host 写服务名 mysql，无需端口映射）
 docker run --rm --network knowledge-rag-chat_default -v "$PWD":/app -w /app python:3.11-slim \
   sh -c "pip install -q 'SQLAlchemy>=2.0,<3.0' 'PyMySQL>=1.1,<2.0' && \
     TEST_DATABASE_URL=mysql+pymysql://rag_user:rag_password@mysql:3306/knowledge_rag?charset=utf8mb4 \
-    python tests/test_database.py"
+    python3 tests/test_database.py"
 ```
 
 不设 `TEST_DATABASE_URL` 时 MySQL 集成用例显示 `[skip]` 而不是失败，
@@ -354,14 +354,14 @@ CI 里有一个独立的 `db-mysql` job，真正拉起 `mysql:8.4` 服务容器�
 # 用同一个 session_id 发两条消息
 curl -X POST http://127.0.0.1:8000/api/ask \
   -H "Content-Type: application/json" \
-  -d '{"question":"这份文档讲了什么？","session_id":"demo","mode":"rag"}'
+  -d '{"question":"这份文档讲了什么？","session_id":"web","mode":"rag"}'
 
 curl -X POST http://127.0.0.1:8000/api/ask \
   -H "Content-Type: application/json" \
-  -d '{"question":"再展开说一下","session_id":"demo","mode":"rag"}'
+  -d '{"question":"再展开说一下","session_id":"web","mode":"rag"}'
 
 # 查历史
-curl "http://127.0.0.1:8000/api/history?session_id=demo"
+curl "http://127.0.0.1:8000/api/history?session_id=web"
 
 # 重启服务后历史必须仍在；换一个 session_id 则没有这段历史
 curl "http://127.0.0.1:8000/api/history?session_id=other"
@@ -369,7 +369,7 @@ curl "http://127.0.0.1:8000/api/history?session_id=other"
 # 清空
 curl -X POST http://127.0.0.1:8000/api/clear_history \
   -H "Content-Type: application/json" \
-  -d '{"session_id":"demo"}'
+  -d '{"session_id":"web"}'
 ```
 
 `/api/status` 会额外返回数据库状态：
@@ -615,10 +615,10 @@ Docker 的健康检查和应用容错是两个层级，代码侧始终按 Redis 
 
 ```bash
 # 单元用例（fakeredis，不需要 Redis 服务）
-python tests/test_redis.py
+python3 tests/test_redis.py
 
 # 指向真实 Redis 7 做集成测试
-TEST_REDIS_URL=redis://127.0.0.1:6379/0 python tests/test_redis.py
+TEST_REDIS_URL=redis://127.0.0.1:6379/0 python3 tests/test_redis.py
 ```
 
 两层覆盖的差异值得说明：`fakeredis` **不支持 Lua**（连 EVAL 命令都没有），
@@ -973,9 +973,9 @@ LOG_LEVEL=INFO
 压测工具在 `evaluation/performance/`，与业务代码完全隔离，可重复运行：
 
 ```bash
-python -m uvicorn evaluation.performance.fake_app:app --port 8010
+python3 -m uvicorn evaluation.performance.fake_app:app --port 8010
 
-python evaluation/performance/run_load_test.py \
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8010 \
   --llm-type fake \
   --mode ask stream \
@@ -1202,10 +1202,10 @@ http://127.0.0.1:8000/docs
 ```bash
 curl -X POST http://127.0.0.1:8000/api/ask \
   -H "Content-Type: application/json" \
-  -H "X-Request-ID: demo-req-001" \
+  -H "X-Request-ID: req-001" \
   -d '{
     "question":"这份文档主要讲了什么？",
-    "session_id":"demo",
+    "session_id":"web",
     "mode":"rag"
   }'
 ```
@@ -1213,7 +1213,7 @@ curl -X POST http://127.0.0.1:8000/api/ask \
 出错时（响应头尚未发出的场景）返回对应的状态码与分类后的错误体：
 
 ```json
-{"request_id": "demo-req-001", "error_type": "LLM_TIMEOUT", "message": "上游调用超时"}
+{"request_id": "req-001", "error_type": "LLM_TIMEOUT", "message": "上游调用超时"}
 ```
 
 ---
@@ -1255,7 +1255,7 @@ chunk_overlap = 50
 正式运行命令：
 
 ```bash
-python evaluation/evaluate_retrieval_ab.py \
+python3 evaluation/evaluate_retrieval_ab.py \
   --dataset evaluation/eval_dataset_v3.jsonl \
   --dense localbge \
   --include-noise \
@@ -1299,7 +1299,7 @@ BM25
 运行：
 
 ```bash
-python evaluation/significance_test.py \
+python3 evaluation/significance_test.py \
   --dataset evaluation/eval_dataset_v3.jsonl \
   --rounds 10000
 ```
@@ -1341,7 +1341,7 @@ LLM-as-a-Judge
 运行：
 
 ```bash
-python evaluation/evaluate_rag.py \
+python3 evaluation/evaluate_rag.py \
   --retriever bm25 \
   --judge \
   --output-dir evaluation/results/rag_final
@@ -1436,56 +1436,56 @@ evaluate_rag.py
 Retrieval 算法测试：
 
 ```bash
-python tests/test_retrieval.py
+python3 tests/test_retrieval.py
 ```
 
 KnowledgeRetriever 测试：
 
 ```bash
-python tests/test_knowledge_retriever.py
+python3 tests/test_knowledge_retriever.py
 ```
 
 会话持久化测试：
 
 ```bash
-python tests/test_database.py
+python3 tests/test_database.py
 ```
 
 Redis 缓存与限流测试：
 
 ```bash
-python tests/test_redis.py
+python3 tests/test_redis.py
 ```
 
 Async I/O + SSE 测试（帧格式 / 服务端到端 / HTTP 字节级）：
 
 ```bash
-python tests/test_async_sse.py
+python3 tests/test_async_sse.py
 ```
 
 可靠性与可观测性测试（request_id / 重试 / 超时 / 错误分类 / 结构化日志）：
 
 ```bash
-python tests/test_reliability_observability.py
+python3 tests/test_reliability_observability.py
 ```
 
 性能统计自检（分位数 / 空样本 / CSV 契约；不起服务、不调 LLM，CI 必跑）：
 
 ```bash
-python tests/test_performance_stats.py
+python3 tests/test_performance_stats.py
 ```
 
 流式路径检索次数回归（22 项；不起服务，CI 必跑）：
 
 ```bash
-python tests/test_orchestrator_retrieval_once.py
+python3 tests/test_orchestrator_retrieval_once.py
 ```
 
 性能压测（**不在 CI 里跑真实 LLM**，只做脚本自检；真实 benchmark 手动运行）：
 
 ```bash
-python -m uvicorn evaluation.performance.fake_app:app --port 8010
-python evaluation/performance/run_load_test.py \
+python3 -m uvicorn evaluation.performance.fake_app:app --port 8010
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8010 --llm-type fake \
   --concurrency 1 5 10 20 --requests-per-level 20
 ```

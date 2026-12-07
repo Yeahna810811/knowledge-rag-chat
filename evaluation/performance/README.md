@@ -47,10 +47,10 @@ evaluation/performance/
 
 ```bash
 # 终端 1：起 FakeLLM 应用
-python -m uvicorn evaluation.performance.fake_app:app --host 127.0.0.1 --port 8010
+python3 -m uvicorn evaluation.performance.fake_app:app --host 127.0.0.1 --port 8010
 
 # 终端 2：压测
-python evaluation/performance/run_load_test.py \
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8010 \
   --llm-type fake \
   --mode ask stream \
@@ -62,14 +62,14 @@ python evaluation/performance/run_load_test.py \
 cache hit / miss 对比：
 
 ```bash
-python evaluation/performance/run_load_test.py \
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8010 --llm-type fake \
   --mode stream --concurrency 1 10 --requests-per-level 20 \
   --cache-state miss \
   --summary-filename cache_miss_summary.csv \
   --requests-filename cache_miss_requests.csv
 
-python evaluation/performance/run_load_test.py \
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8010 --llm-type fake \
   --mode stream --concurrency 1 10 --requests-per-level 20 \
   --cache-state hit \
@@ -82,7 +82,7 @@ python evaluation/performance/run_load_test.py \
 ```bash
 python3 run.py
 
-python evaluation/performance/run_load_test.py \
+python3 evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8000 \
   --llm-type real \
   --mode ask stream \
@@ -95,7 +95,7 @@ python evaluation/performance/run_load_test.py \
 ### 3.3 出图
 
 ```bash
-python evaluation/performance/make_charts.py
+python3 evaluation/performance/make_charts.py
 ```
 
 ### 3.4 交错 A/B + 汇总（改代码前后对比必用）
@@ -105,28 +105,28 @@ python evaluation/performance/make_charts.py
 ```bash
 # 8010 = 修复版，8011 = 基线版（同一份代码回退改动）
 for i in 1 2 3 4 5; do
-  python evaluation/performance/run_load_test.py --base-url http://127.0.0.1:8010 \
+  python3 evaluation/performance/run_load_test.py --base-url http://127.0.0.1:8010 \
     --llm-type fake --mode ask stream --concurrency 1 5 10 20 \
     --requests-per-level 100 --warmup 10 --cache-state mixed
   cp evaluation/performance/results/performance_summary.csv \
      evaluation/performance/results/ab_fix_vs_baseline/fixed_rep$i.csv
 
-  python evaluation/performance/run_load_test.py --base-url http://127.0.0.1:8011 \
+  python3 evaluation/performance/run_load_test.py --base-url http://127.0.0.1:8011 \
     --llm-type fake --mode ask stream --concurrency 1 5 10 20 \
     --requests-per-level 100 --warmup 10 --cache-state mixed
   cp evaluation/performance/results/performance_summary.csv \
      evaluation/performance/results/ab_fix_vs_baseline/baseline_rep$i.csv
 done
 
-python evaluation/performance/aggregate_ab.py   # -> results/ab_summary.csv
+python3 evaluation/performance/aggregate_ab.py   # -> results/ab_summary.csv
 ```
 
 配套的确定性验证（不靠延迟、靠计数）：
 
 ```bash
-python tests/test_orchestrator_retrieval_once.py      # 22 项，CI 里跑
+python3 tests/test_orchestrator_retrieval_once.py      # 22 项，CI 里跑
 PERF_WORK_DIR=/tmp/rag-perf-work \
-  python evaluation/performance/probe_retrieval_count.py
+  python3 evaluation/performance/probe_retrieval_count.py
 ```
 
 ### 3.5 全部 CLI 参数

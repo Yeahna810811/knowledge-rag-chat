@@ -18,33 +18,33 @@ jobs:
         run: pip install -r frontend/local_rag/requirements.txt
       # 会话持久化测试默认跑临时 SQLite，不需要 MySQL 服务
       - name: Database persistence tests
-        run: python tests/test_database.py
+        run: python3 tests/test_database.py
       - name: Retrieval tests
         run: |
-          python tests/test_retrieval.py
-          python tests/test_knowledge_retriever.py
+          python3 tests/test_retrieval.py
+          python3 tests/test_knowledge_retriever.py
       # Redis 缓存与限流的单元用例（fakeredis，不需要 Redis 服务）
       - name: Redis cache and rate limit tests
-        run: python tests/test_redis.py
+        run: python3 tests/test_redis.py
       # Async I/O + SSE：帧格式与服务端到端（httpx + ASGITransport，不起真服务）。
       # 真实 LLM 那组默认 skip（要设 STREAM_REAL_LLM=1 才跑，避免 CI 烧额度）。
       - name: Async SSE tests
-        run: python tests/test_async_sse.py
+        run: python3 tests/test_async_sse.py
       # 可靠性与可观测性：request_id / 重试 / 超时 / 错误分类 / 结构化日志。
       # 重试的 sleep 全部注入，用例不依赖真实时间，也不需要真实 LLM。
       - name: Reliability and observability tests
-        run: python tests/test_reliability_observability.py
+        run: python3 tests/test_reliability_observability.py
       # 性能压测脚本的自检：只校验统计函数（分位数 / 空样本 / CSV 契约），
       # 不起服务、不发请求、不调真实 LLM。
       # 真实 benchmark 按 evaluation/performance/README.md 手动执行——
       # 塞进每次 PR CI 会又慢又烧额度，而且上游网络抖动会让结果不确定。
       - name: Performance stats self-check
-        run: python tests/test_performance_stats.py
+        run: python3 tests/test_performance_stats.py
       # 流式路径检索次数回归：astream 里检索被执行两次的 bug 功能上完全正确，
       # 只是慢一倍 + 缓存归因错，单看输出发现不了，只能靠计数钉死。
       # 不起服务、不连 Redis、不调真实 LLM。
       - name: Orchestrator retrieval-once regression
-        run: python tests/test_orchestrator_retrieval_once.py
+        run: python3 tests/test_orchestrator_retrieval_once.py
       - name: Import app module
         run: python -c "from frontend.local_rag.app import create_app; create_app(); print('ok')"
         env:
@@ -111,7 +111,7 @@ jobs:
       - name: Persistence tests against MySQL
         env:
           TEST_DATABASE_URL: mysql+pymysql://rag_user:rag_password@127.0.0.1:3306/knowledge_rag?charset=utf8mb4
-        run: python tests/test_database.py
+        run: python3 tests/test_database.py
 
   # 用真实的 Redis 7 跑一遍缓存与限流。
   # backend-smoke 里的同一批用例走 fakeredis，而 fakeredis 不支持 Lua(EVAL)，
@@ -145,7 +145,7 @@ jobs:
       - name: Redis integration tests
         env:
           TEST_REDIS_URL: redis://127.0.0.1:6379/0
-        run: python tests/test_redis.py
+        run: python3 tests/test_redis.py
 
   frontend-build:
     runs-on: ubuntu-latest

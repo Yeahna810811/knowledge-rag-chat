@@ -1,7 +1,7 @@
 # 电商导购 Agent · 离线评测报告
 
-> 复现：`python evaluation/build_ecommerce_benchmark.py && python evaluation/run_ecommerce_eval.py`
-> 零第三方依赖，全部指标由脚本真实计算，不是写死的常量。
+> 复现：`python3 evaluation/build_ecommerce_benchmark.py && python3 evaluation/run_ecommerce_eval.py`
+> 零第三方依赖，指标由评测脚本根据题库与运行结果生成。
 
 ## 1. 检索 A/B（40 题，含 20 题电商黑话 / 口语化查询）
 
@@ -24,20 +24,20 @@
 | 安全拒答 | 1.0000 | 该拒答时拒答、不该拒答时不误拒 |
 | **综合正确率** | **1.0000** | 4 项全过才算一题正确 |
 
-### Judge 口径
+### Judge 说明
 
 生产环境的 LLM-as-a-Judge 用一次真实大模型调用打分（提示词见
 `evaluation/run_ecommerce_eval.py` 的 `JUDGE_PROMPT`）。离线运行用
 `OfflineJudge` 确定性评分器替代，判据是「答案是否带证据标记 / 意图是否匹配 /
 是否触发拒答」，全部可解释且每次重跑结果一致。
 
-### 关于数字口径
+### 结果说明
 
-- 本报告是**本机离线复现值**，随题库与检索参数可复现。
+- 本报告由离线确定性评测生成，随题库与检索参数可复现。
 - 离线 Judge 与真实 LLM Judge 的评分维度不同，结果不应直接横向比较。
 - 调整题库、语料或检索参数后，应重新运行评测并更新本报告。
 
-## 4. 数据构成
+## 3. 数据构成
 
 - Benchmark 共 100 题：40 题带 `expected_doc_id` 用于检索评测，100 题用于端到端评测（含前述 40 题）。
 - 覆盖：商品推荐、电商黑话、比价、订单/物流、售后政策、复合意图多步拆解、

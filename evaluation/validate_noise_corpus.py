@@ -8,7 +8,7 @@
 （build_extended_corpus.py 已按同一阈值自动剔除，本脚本用于独立复核）。
 
 用法：
-    python evaluation/validate_noise_corpus.py
+    python3 evaluation/validate_noise_corpus.py
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ def main() -> None:
     evidences = load_all_evidences()
     noise_paths = sorted(NOISE_DIR.glob("*.md"))
     if not noise_paths:
-        print(f"[FAIL] 噪声目录为空：{NOISE_DIR}\n请先运行 python evaluation/build_extended_corpus.py")
+        print(f"[FAIL] 噪声目录为空：{NOISE_DIR}\n请先运行 python3 evaluation/build_extended_corpus.py")
         raise SystemExit(1)
 
     chunks = build_chunks(noise_paths, 500, 50)

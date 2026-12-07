@@ -15,7 +15,7 @@
 产物：evaluation/eval_dataset_oral.jsonl
 
 用法：
-    python evaluation/rewrite_questions.py
+    python3 evaluation/rewrite_questions.py
 """
 
 from __future__ import annotations

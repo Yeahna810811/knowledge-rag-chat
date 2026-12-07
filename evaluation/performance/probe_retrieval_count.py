@@ -12,7 +12,7 @@
 计数不会撒谎，所以用它当确定性证据。
 
 用法（进程内起服务，约需几分钟 import）：
-    PERF_WORK_DIR=/tmp/rag-perf-work python evaluation/performance/probe_retrieval_count.py
+    PERF_WORK_DIR=/tmp/rag-perf-work python3 evaluation/performance/probe_retrieval_count.py
 """
 
 from __future__ import annotations

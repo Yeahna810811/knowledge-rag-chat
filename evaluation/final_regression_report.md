@@ -1,11 +1,11 @@
-# Stage 5 最终回归报告
+# 系统回归报告
 
 目的只有一个：
 
-> 确认 Stage 1~4 的工程化改造（异步化、SSE、MySQL/Redis、可靠性与可观测性）
+> 确认 异步化、SSE、MySQL/Redis、可靠性与可观测性等工程能力（异步化、SSE、MySQL/Redis、可靠性与可观测性）
 > **没有破坏原有的 RAG 检索质量**。
 
-不是重新调参，不是把数字做得更好看。数据集、语料、指标口径、切分参数
+本报告关注工程改动后的检索质量回归。数据集、语料、指标口径、切分参数
 全部沿用原样，只重跑。
 
 ---
@@ -14,11 +14,11 @@
 
 | 项目 | 命令 | 状态 |
 | --- | --- | --- |
-| Retrieval A/B（100 题） | `python evaluation/evaluate_retrieval_ab.py --dataset evaluation/eval_dataset_v3.jsonl --dense localbge --include-noise --metric bigram --ks 1 3 5 --chunk-size 500 --chunk-overlap 50 --output-dir evaluation/results/retrieval_stage5` | ✅ 已跑 |
-| RAG retrieval-only（100 题） | `python evaluation/evaluate_rag.py --dataset evaluation/eval_dataset_v3.jsonl --retriever bm25 --retrieval-only --ks 1 3 5 --output-dir evaluation/results/rag_stage5_retrieval_only` | ✅ 已跑 |
+| Retrieval A/B（100 题） | `python3 evaluation/evaluate_retrieval_ab.py --dataset evaluation/eval_dataset_v3.jsonl --dense localbge --include-noise --metric bigram --ks 1 3 5 --chunk-size 500 --chunk-overlap 50 --output-dir evaluation/results/retrieval_stage5` | ✅ 已跑 |
+| RAG retrieval-only（100 题） | `python3 evaluation/evaluate_rag.py --dataset evaluation/eval_dataset_v3.jsonl --retriever bm25 --retrieval-only --ks 1 3 5 --output-dir evaluation/results/rag_stage5_retrieval_only` | ✅ 已跑 |
 | RAG retrieval-only（修复后复跑） | 同上，`--output-dir evaluation/results/rag_stage5_after_fix` | ✅ 已跑（见 §5.3） |
-| LLM Judge（全量 100 题） | `python evaluation/evaluate_rag.py --judge`（全量） | ⛔ **NOT RUN**（成本，见第 4 节） |
-| LLM Judge（子集 20 题） | `python evaluation/evaluate_rag.py --retriever bm25 --judge --limit 20 --output-dir evaluation/results/rag_stage5_judge_subset` | ✅ 已跑（辅助，不可与历史值直接比较） |
+| LLM Judge（全量 100 题） | `python3 evaluation/evaluate_rag.py --judge`（全量） | ⛔ **NOT RUN**（成本，见第 4 节） |
+| LLM Judge（子集 20 题） | `python3 evaluation/evaluate_rag.py --retriever bm25 --judge --limit 20 --output-dir evaluation/results/rag_stage5_judge_subset` | ✅ 已跑（辅助，不可与历史值直接比较） |
 
 环境：Apple M1 Pro / 16 GB，Python 3.9.13（项目 `.venv`）。
 语料 44 篇 → 46 chunks（与原实验一致），切分 500/50 未改。
@@ -112,7 +112,7 @@ judged_questions = 100
 | basic_correctness | 0.850 | 0.8125 | ❌ 不可比 |
 | E2E avg | 4664 ms | 3485 ms | ❌ 模型不同 |
 
-**必须诚实说明的两点：**
+**结果边界：**
 
 1. 这 20 题的 Judge 打分**全部是 1.0，没有任何区分度**（取值集合就是 `{1.0}`）。
    在 n=20 且零方差的情况下，这个数字只能证明"链路能跑通、Judge 能返回结构化结果"，
@@ -265,6 +265,6 @@ n=100/档，两侧都用**全新对等的** `PERF_WORK_DIR`，
 | 修复后性能收益 | ✅ 已实测：检索耗时 −24%~−43%（5/5 轮全负）、TTFT −5%~−9%；端到端在噪声内，不作数值声称 |
 | 全部测试 | ✅ 34 + 57 passed；自带 runner 158 + 44 + 22 项，0 失败 |
 
-**结论：Stage 1~4 的工程化改造没有造成 RAG 检索质量回归。**
+**结论：异步化、SSE、MySQL/Redis、可靠性与可观测性等工程能力没有造成 RAG 检索质量回归。**
 压测中发现的两个真实缺陷已修复、已复测、已回归，并用计数而非延迟
 作为确定性证据钉死，防止复发。

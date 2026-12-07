@@ -1,6 +1,6 @@
 """阶段 4：Reliability & Observability 的测试。
 
-    python tests/test_reliability_observability.py
+    python3 tests/test_reliability_observability.py
 
 分组对应需求 A~J：
 A. Request ID（生成 / 复用 / 响应头 / SSE meta / 并发不串）

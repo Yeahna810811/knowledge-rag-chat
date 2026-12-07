@@ -25,7 +25,7 @@ MMR_LAMBDA = 0.72   # 相关性 vs 多样性的权衡
 def tokenize(text: str) -> list[str]:
     """中文友好的切分：字符 2-gram + 单字 + 英文数字词。
 
-    不用 jieba 这类第三方分词器，现场断网也能跑；2-gram 对「记忆枕」
+    不用 jieba 这类第三方分词器，无网络环境也能跑；2-gram 对「记忆枕」
     「降噪」「价保」这类电商词已经足够表达局部语义。
     """
     text = (text or "").lower()

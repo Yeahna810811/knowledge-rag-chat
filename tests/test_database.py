@@ -1,6 +1,6 @@
 """会话持久化层（SQLAlchemy + ConversationStore）的单元测试。
 
-    python tests/test_database.py
+    python3 tests/test_database.py
 
 默认使用临时 SQLite 文件，不需要 MySQL 服务——CI 可以直接跑。
 如果 TEST_DATABASE_URL 或 DATABASE_URL 指向 MySQL，会额外执行一轮真实

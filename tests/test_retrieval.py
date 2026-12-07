@@ -1,6 +1,6 @@
 """检索增强层的单元测试（零第三方依赖，可直接运行）。
 
-    python tests/test_retrieval.py
+    python3 tests/test_retrieval.py
 """
 
 from __future__ import annotations

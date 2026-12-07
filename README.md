@@ -204,29 +204,26 @@ python3 tests/test_performance_stats.py
 python3 tests/test_orchestrator_retrieval_once.py
 ```
 
-在当前 WorkBuddy 终端中，需使用 `env -u PYTHONPATH python3 tests/test_xxx.py` 绕开 `sitecustomize` 对模块导入的干扰；普通终端无需该前缀。
+### 测试与质量保障
 
-### 当前验证状态
-
-- 离线服务自检、100 题评测、HTTP / SSE、缓存命中、限流和端口自动回退均已验证。
-- 生产栈 CI 单元测试：8 个文件全部通过，492 项通过、0 失败、3 项跳过（真实 Redis 集成用例在未配置 `REDIS_URL` 时跳过）。
-- 生产栈 FastAPI 已通过 `/api/status` 健康检查；默认使用 SQLite，Redis 不可用时进入 `degraded` 状态，问答功能仍可用。
-- Docker 守护进程和 `docker compose config --quiet` 已验证；当前未启动容器。
-- Dockerfile 的本地引用路径已校验；`docker build --check` 在拉取 frontend 语法镜像时因 `auth.docker.io` 超时未完成。
-- Vue 3 前端已通过 `npm ci` 和 `npm run build`；`npm ci` 报告 7 个上游依赖漏洞，未执行破坏性升级。
+- 电商场景 Benchmark：100 道题，覆盖检索 A/B、端到端 Agent 质量、安全拒答与缓存回放。
+- 单元测试：覆盖数据库、检索、Redis 降级、SSE、可靠性、性能统计和 Agent 编排。
+- 接口测试：覆盖健康检查、同步问答、SSE 流式事件、缓存命中、限流与运行指标。
+- 前端构建：`npm ci` 与 `npm run build` 用于校验 Vue 3 / TypeScript 产物。
+- 依赖审计：`npm audit` 结果应结合上游依赖版本评估，破坏性升级需单独验证。
 
 ---
 
 ## 常见问题
 
-**Q：离线服务和生产栈有什么区别？**  
-离线服务零依赖，使用模板生成和本地向量，适合快速运行与链路验证；生产栈使用真实 LLM、BGE 和外部服务。两者共享同一套工具编排、检索融合和流式事件设计。
+**Q：本地运行入口 `serve.py` 与生产栈有什么区别？**  
+`serve.py` 启动零依赖的本地实现，使用模板生成、本地向量和进程内缓存，便于快速启动与链路检查。`frontend/local_rag/` 是完整生产栈，使用 FastAPI、LangChain、BGE/FAISS、真实 LLM、Redis 与 SQLAlchemy。
 
-**Q：为什么默认使用 SQLite，而不是 MySQL？**  
-未配置 `DATABASE_URL` 时，生产栈默认使用 SQLite，便于本地启动。配置 `DATABASE_URL` 后可切换到 MySQL。Redis 未配置或不可用时按 fail-open 降级，不阻塞核心问答。
+**Q：如何切换 SQLite 与 MySQL？**  
+未配置 `DATABASE_URL` 时默认使用 SQLite，便于本地启动。配置 `DATABASE_URL` 后切换到 MySQL。Redis 不可用时按 fail-open 降级，不阻塞核心问答链路。
 
-**Q：Docker 当前在运行吗？**  
-`docker-compose.yml` 定义了 `mysql`、`redis` 和 `rag-app` 三个服务，Docker 守护进程可用且配置校验通过；当前容器未启动。现场运行离线服务不依赖这些容器。
+**Q：如何启动容器化部署？**  
+配置 `frontend/local_rag/.env` 后执行 `docker compose up --build`。`docker-compose.yml` 定义了应用、MySQL 与 Redis 三个服务。
 
-**Q：为什么离线评测分数高于生产 LLM 评测？**  
-离线版本使用确定性模板、较小语料和本地向量，评测边界更可控；生产 LLM 评测受生成随机性、Judge 模型和更长尾查询影响。两者数据集与配置不同，应分别报告，不直接比较。
+**Q：评测报告中的不同指标如何解读？**  
+`evaluation/ecommerce_report.md` 记录本地确定性评测；`evaluation/README.md` 记录通用 RAG 工程评测。两套实验的数据集、生成节点与 Judge 不同，应分别解读。

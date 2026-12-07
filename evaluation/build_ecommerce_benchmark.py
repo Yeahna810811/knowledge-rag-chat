@@ -8,7 +8,7 @@
   复合意图、越权与无依据拒答、缓存回放、寒暄。
 
 生成命令：
-    python evaluation/build_ecommerce_benchmark.py
+    python3 evaluation/build_ecommerce_benchmark.py
 """
 
 from __future__ import annotations

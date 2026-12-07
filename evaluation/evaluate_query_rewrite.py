@@ -16,8 +16,8 @@
 只看绝对值的涨跌没有意义——1 道题 = 1.25 个百分点。
 
 用法：
-    python evaluation/evaluate_query_rewrite.py
-    python evaluation/evaluate_query_rewrite.py --dataset evaluation/eval_dataset_oral_v3.jsonl
+    python3 evaluation/evaluate_query_rewrite.py
+    python3 evaluation/evaluate_query_rewrite.py --dataset evaluation/eval_dataset_oral_v3.jsonl
 """
 
 from __future__ import annotations

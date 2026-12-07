@@ -296,8 +296,8 @@ evaluation/EVALUATION_AUDIT.md
 ## Tests
 
 ```bash
-python tests/test_retrieval.py
-python tests/test_knowledge_retriever.py
+python3 tests/test_retrieval.py
+python3 tests/test_knowledge_retriever.py
 ```
 
 此前测试：

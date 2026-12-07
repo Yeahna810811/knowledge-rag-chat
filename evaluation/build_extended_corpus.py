@@ -10,7 +10,7 @@
 评测就虚高了。这类 chunk 必须剔掉，宁可少几个噪声也不能牺牲标签正确性。
 
 用法：
-    python evaluation/build_extended_corpus.py
+    python3 evaluation/build_extended_corpus.py
 """
 
 from __future__ import annotations
@@ -119,7 +119,7 @@ def main() -> None:
     print(f"输出目录：{OUTPUT_DIR}")
     print()
     print("之后这样跑评测：")
-    print("  python evaluation/evaluate_retrieval_ab.py \\")
+    print("  python3 evaluation/evaluate_retrieval_ab.py \\")
     print("      --corpus evaluation/corpus/*.md evaluation/extended_noise/*.md --metric bigram")
 
 

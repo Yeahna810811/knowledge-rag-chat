@@ -407,7 +407,7 @@ evaluation/local_bge_embedder.py
 Retrieval Algorithms：
 
 ```bash
-python tests/test_retrieval.py
+python3 tests/test_retrieval.py
 ```
 
 此前：
@@ -419,7 +419,7 @@ python tests/test_retrieval.py
 KnowledgeRetriever：
 
 ```bash
-python tests/test_knowledge_retriever.py
+python3 tests/test_knowledge_retriever.py
 ```
 
 此前：
