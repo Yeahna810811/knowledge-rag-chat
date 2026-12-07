@@ -39,18 +39,18 @@ a{color:var(--brand)}
     <div class="item"><b>幻觉拦截</b>无依据拒答、业务边界外拒答且不调用工具</div>
   </div>
 
-  <p style="font-size:14px"><b>完整交互演示（零依赖，断网可跑）：</b></p>
-  <pre>python demo.py          # 启动并打开 http://127.0.0.1:8000
-python demo.py --eval    # 跑 100 题评测
-python demo.py --check   # 环境自检</pre>
+  <p style="font-size:14px"><b>离线交互服务（零依赖，断网可跑）：</b></p>
+  <pre>python serve.py          # 启动并打开 http://127.0.0.1:8000
+python serve.py --eval    # 跑 100 题评测
+python serve.py --check   # 环境自检</pre>
 
   <div class="tip">
     当前页面由生产栈 <code>frontend/local_rag/app.py</code> 提供（FastAPI + LangChain +
     BGE/FAISS + Redis + MySQL，需配置 <code>DASHSCOPE_API_KEY</code>）。
-    现场演示请使用仓库根目录的 <code>python demo.py</code>，它启动的是零第三方依赖的
-    <code>ecommerce_agent/</code> 演示层，界面与 Agent 链路可视化都在那里。<br><br>
+    本地运行请使用仓库根目录的 <code>python serve.py</code>，它启动的是零第三方依赖的
+    <code>ecommerce_agent/</code> 离线服务，界面与 Agent 链路可视化都在那里。<br><br>
     项目说明见 <a href="https://github.com/Yeahna810811/knowledge-rag-chat">README.md</a>，
-    工程细节见 <code>docs/ENGINEERING.md</code>，演示脚本见 <code>DEMO.md</code>。
+    工程细节见 <code>docs/ENGINEERING.md</code>，使用流程见 <code>USAGE.md</code>。
   </div>
 </div>
 </body>

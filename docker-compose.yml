@@ -7,7 +7,7 @@ services:
       MYSQL_USER: rag_user
       MYSQL_PASSWORD: rag_password
       MYSQL_ROOT_PASSWORD: change_me_root_password
-    # 可选：本机 Python 进程（python run.py）想直连这个 MySQL 时再打开。
+    # 可选：本机 Python 进程（python3 run.py）想直连这个 MySQL 时再打开。
     # 默认不映射端口——宿主机上往往已经装了 MySQL，抢 3306 会让 compose 起不来，
     # 而且数据库没必要暴露到容器网络之外。真要直连就用 3307 避开冲突。
     # ports:

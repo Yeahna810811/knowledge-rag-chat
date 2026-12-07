@@ -15,17 +15,19 @@ Design notes
 
 Usage
 -----
-    # application-level (FakeLLM harness, no API quota)
-    python -m uvicorn evaluation.performance.fake_app:app --port 8010
-    python evaluation/performance/run_load_test.py \
+Application-level (FakeLLM harness, no API quota):
+
+    python3 -m uvicorn evaluation.performance.fake_app:app --port 8010
+    python3 evaluation/performance/run_load_test.py \
         --base-url http://127.0.0.1:8010 \
         --llm-type fake \
         --concurrency 1 5 10 20 \
         --requests-per-level 20
 
-    # real LLM (requires a valid DASHSCOPE_API_KEY in the server process)
-    python run.py
-    python evaluation/performance/run_load_test.py \
+Real LLM (requires a valid DASHSCOPE_API_KEY in the server process):
+
+    python3 run.py
+    python3 evaluation/performance/run_load_test.py \
         --base-url http://127.0.0.1:8000 --llm-type real
 """
 

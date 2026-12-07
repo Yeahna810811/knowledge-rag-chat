@@ -15,7 +15,7 @@
 | LLM | `FakeLLM`（进程内确定性 token 流，零网络、零额度） | Qwen / DashScope 真实调用 |
 | 测的是 | FastAPI 路由、限流、Redis 检索缓存、BM25 检索、SQLite 持久化、SSE 分帧、并发调度 | 用户真实体感：TTFT、整轮生成耗时、上游抖动 |
 | 结果文件 | `results/performance_summary.csv` / `results/cache_*_summary.csv` | `results/real_summary.csv` |
-| 能不能写进简历的 QPS | **不能**当作真实线上 QPS | 才是真实 QPS |
+| QPS 解释 | **不能**当作真实线上 QPS | 可用于评估真实 LLM 服务吞吐 |
 
 **FakeLLM 的 QPS 不是真实 LLM 的 QPS。** 两者相差两个数量级（见下），
 混着说就是造假。
@@ -80,7 +80,7 @@ python evaluation/performance/run_load_test.py \
 ### 3.2 Real-LLM（需要有效 `DASHSCOPE_API_KEY`）
 
 ```bash
-python run.py     # 或 uvicorn frontend.local_rag.app:app --port 8000
+python3 run.py
 
 python evaluation/performance/run_load_test.py \
   --base-url http://127.0.0.1:8000 \
@@ -299,9 +299,9 @@ GET /_metrics → 发一个全新问题 → 再 GET /_metrics
   **同样符号不一致、幅度都在噪声内**。
 * 只有 **TTFT（−5.4%~−9.2%）和检索耗时（−24%~−43%）** 是稳定的。
 
-### 结论（能写进简历的，和不能写的）
+### 结论与适用边界
 
-能写：
+可以确认：
 
 * 修复确实去掉了一次冗余检索——**检索耗时 −24%~−43%，5/5 轮全负**。
 * **TTFT −5%~−9%**，四档方向一致。

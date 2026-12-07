@@ -1,12 +1,15 @@
-"""一键演示入口：零第三方依赖，断网也能跑。
+"""本地服务入口：零第三方依赖，断网也能跑。
 
-    python demo.py                 # 启动 + 自动打开浏览器
-    python demo.py --port 8080     # 换端口
-    python demo.py --no-browser    # 只起服务，不打开浏览器
-    python demo.py --eval          # 不启动服务，只跑 100 题评测
-    python demo.py --check         # 只做自检，不启动
+常用命令：
 
-现场演示前建议先跑 `python demo.py --check`，确认环境没问题。
+    python3 serve.py
+    python3 serve.py --port 8080
+    python3 serve.py --no-browser
+    python3 serve.py --eval
+    python3 serve.py --check
+
+默认启动并打开浏览器；--port 指定端口；--no-browser 不打开浏览器；
+--eval 只运行评测；--check 只执行环境自检。macOS / zsh 请使用 python3。
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 # 日志重定向到文件 / 非 tty 时 Python 默认块缓冲，启动 URL 会一直憋在缓冲区里。
-# 演示脚本必须让用户立刻看到访问地址，所以强制行缓冲。
+# 使用流程必须让用户立刻看到访问地址，所以强制行缓冲。
 try:
     sys.stdout.reconfigure(line_buffering=True)
 except (AttributeError, ValueError):
@@ -72,27 +75,24 @@ def run_eval() -> bool:
     return True
 
 
-DEMO_SCRIPT = """
+USAGE_TEXT = """
 ==========================================================
- 电商智能导购与售后 Agent 平台 · 现场演示脚本（约 6 分钟）
+ 电商智能导购与售后 Agent 平台
 ==========================================================
- 1  点「① 电商黑话·口语化检索」→ 右侧看 Thought / 双路召回 /
-    查询改写命中「平替、踩雷、学生党」/ RRF 融合 / 商品卡片
- 2  点「② 比价意图」→ 看 Agent 换 Tool、答案带价格对比与依据
- 3  点「③ 查物流·订单 Tool」→ 看结构化订单查询、越权防护
- 4  点「④ 售后政策」→ 看政策原文溯源（POLICY-PRICE 等）
- 5  点「⑤ 复合意图·多步拆解」→ 一次问题依次调用 2 个 Tool
- 6  点「⑥ 缓存命中」→ 再问 ①，看 Thought 直接回放、跳过检索
- 7  点「⑦ 越权/幻觉拦截」→ 看 0 工具调用 + 拒答
- 8  终端另开窗口跑：python demo.py --eval  → 展示 100 题评测数字
+ 服务启动后，可在页面输入问题，或使用预设场景按钮。
+ 示例问题：
+   有没有适合学生党的降噪耳机平替，别踩雷
+   订单 202611280001 到哪了
+   签收后降价了能退差价吗
 
- 详细话术与追问预案见 DEMO.md
+ 运行评测：python3 serve.py --eval
+ 完整使用说明：USAGE.md
 ==========================================================
 """
 
 
 def main():
-    ap = argparse.ArgumentParser(description="电商导购 Agent 一键演示")
+    ap = argparse.ArgumentParser(description="电商导购 Agent 本地服务")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
@@ -110,7 +110,7 @@ def main():
 
     from ecommerce_agent.server import serve
 
-    # 现场演示最怕端口被占：自动向后找可用端口，不让启动直接崩掉。
+    # 端口被占用时自动向后查找可用端口，避免启动失败。
     srv, port = None, None
     for candidate in range(args.port, args.port + 20):
         try:
@@ -128,7 +128,7 @@ def main():
     thread = threading.Thread(target=srv.serve_forever, daemon=True)
     thread.start()
     print(f"\n服务已启动：{url}")
-    print(DEMO_SCRIPT)
+    print(USAGE_TEXT)
 
     if not args.no_browser:
         threading.Thread(

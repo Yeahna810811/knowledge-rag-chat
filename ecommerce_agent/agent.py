@@ -1,12 +1,7 @@
 """ReAct 意图路由 + Function Calling 工具编排 + 幻觉拦截。
 
-对应简历：
-  "基于 ReAct 架构与 LangChain 构建 Agent ... 实现用户复杂意图
-   （比价、查物流、售后政策）的自动化多步拆解与动态路由，防止越权与无关工具调用"
-  "构建 100 题真实电商场景 Benchmark ... 成功拦截大模型幻觉"
-
-离线说明（诚实版）：
-生产环境里"选哪个工具"由大模型 Function Calling 决定；离线演示由
+离线实现说明：
+生产环境里"选哪个工具"由大模型 Function Calling 决定；离线运行由
 `_classify()` 这个可解释的规则化 Planner 扮演，工具注册表（tools.py）
 仍是标准 JSON Schema，接真实 LLM 时不需要重写工具层。
 答案生成同理：离线用基于检索证据的模板组装（保证忠实、可溯源、不编造），
@@ -49,7 +44,7 @@ REFUSAL_PRODUCT = (
 )
 REFUSAL_ORDER = (
     "我没查到这个订单号，出于账号隐私和越权防护，不会去猜测或返回其他订单。"
-    "请提供 12 位订单号后再试（演示可用 202611280001）。"
+    "请提供 12 位订单号后再试（示例订单号：202611280001）。"
 )
 REFUSAL_SCOPE = (
     "这个问题超出了电商导购与售后的业务范围，我不做回答，也不会调用任何业务工具。"
@@ -244,7 +239,7 @@ class CommerceAgent:
         return "\n".join(lines)
 
     # ------------------------------------------------------------ 流式主链路
-    def run_stream(self, question: str, session_id: str = "demo") -> Iterator[dict]:
+    def run_stream(self, question: str, session_id: str = "web") -> Iterator[dict]:
         q = (question or "").strip()
         started = time.perf_counter()
         request_id = uuid.uuid4().hex[:12]

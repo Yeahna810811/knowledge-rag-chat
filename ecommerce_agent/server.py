@@ -1,16 +1,11 @@
-"""演示服务：标准库 http.server + 手写 SSE，零第三方依赖。
+"""本地服务：标准库 http.server + 手写 SSE，零第三方依赖。
 
-对应简历：
-  "采用 FastAPI 异步（AsyncIO）与 SSE 实现 Agent 推理过程的流式解耦输出；
-   引入 Redis 缓存高频售后政策与爆款商品问答，实现防穿透与限流降级。"
-
-离线实现说明（诚实版）：
+实现说明：
 - 生产工程用 FastAPI + AsyncIO + 真 Redis；这里用 ThreadingHTTPServer
   做多线程并发 + 手写 SSE 帧，SSE 协议本身完全一致（event/data/心跳）。
 - 缓存用进程内 LRU + TTL 模拟 Redis 检索缓存，**包含空结果缓存（防穿透）**，
   并保留 fail-open 降级开关；限流用固定窗口计数，超阈值返回 429。
-- 通过 /api/metrics 能实时看到 hit/miss/限流计数，面试时可现场验证，
-  不是写在 README 里的一句口号。
+- 通过 /api/metrics 可实时查看命中率、未命中与限流计数。
 
 前端刻意用 fetch + ReadableStream 而不是 EventSource：SSE 流结束要能干净
 关闭、要能带 POST body、要能拿到 X-Cache 等响应头，EventSource 都做不到。
@@ -131,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "CommerceAgent/1.0"
 
     def log_message(self, fmt, *args):
-        # 演示时终端保持干净，只打印请求摘要
+        # 终端仅打印请求摘要
         print(f"  [{self.command}] {self.path}", flush=True)
 
     def _send_json(self, obj: dict, status: int = 200, extra_headers=None):
@@ -170,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_file(WEB_DIR / "index.html", "text/html; charset=utf-8")
         if path == "/api/health":
             return self._send_json({
-                "status": "ok", "mode": "offline-demo",
+                "status": "ok", "mode": "offline",
                 "docs": get_agent().retriever.size,
                 "cache": CACHE.metrics(), "rate_limit": LIMITER.metrics(),
             })
@@ -204,7 +199,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _ask_sync(self, body: dict):
         question = str(body.get("question", ""))
-        session_id = str(body.get("session_id", "demo"))
+        session_id = str(body.get("session_id", "web"))
         allowed, retry = LIMITER.check(session_id)
         if not allowed:
             return self._send_json({"error": "rate_limited", "retry_after": retry}, 429)
@@ -213,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _ask_stream(self, body: dict):
         question = str(body.get("question", "")).strip()
-        session_id = str(body.get("session_id", "demo"))
+        session_id = str(body.get("session_id", "web"))
         allowed, retry_after = LIMITER.check(session_id)
         if not allowed:
             # 限流必须在 SSE 握手前判定：响应头发出去之后就改不了状态码了
@@ -242,7 +237,7 @@ class Handler(BaseHTTPRequestHandler):
 
         try:
             if hit:
-                # 缓存命中：直接回放答案，跳过检索与工具调用（演示"高频问答走缓存"）
+                # 缓存命中：直接回放答案，跳过检索与工具调用
                 emit("meta", {"question": question, "session_id": session_id,
                               "request_id": request_id, "cache_hit": True})
                 emit("thought", {"text": "Thought：命中检索缓存，跳过双路召回与工具调用，直接回放答案",
@@ -287,7 +282,7 @@ def serve(host="127.0.0.1", port=8000):
 
 if __name__ == "__main__":
     import argparse
-    ap = argparse.ArgumentParser(description="电商导购 Agent 离线演示服务")
+    ap = argparse.ArgumentParser(description="电商导购 Agent 离线运行服务")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
     args = ap.parse_args()

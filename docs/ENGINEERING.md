@@ -287,7 +287,7 @@ messages
 # docker-compose.yml 里已经配好了，容器里不需要再设
 DATABASE_URL=mysql+pymysql://rag_user:rag_password@mysql:3306/knowledge_rag?charset=utf8mb4
 
-# 本机 Python 进程（python run.py）直连容器里的 MySQL：
+# 本机 Python 进程（python3 run.py）直连容器里的 MySQL：
 # 先把 docker-compose.yml 里 mysql 的端口映射注释打开（默认关闭，避免和宿主机
 # 已有的 MySQL 抢 3306），然后用 3307 连
 DATABASE_URL=mysql+pymysql://rag_user:rag_password@127.0.0.1:3307/knowledge_rag?charset=utf8mb4
@@ -601,7 +601,7 @@ docker compose exec redis redis-cli ping   # 应返回 PONG
 ```bash
 docker compose up -d redis
 # 打开 docker-compose.yml 里 redis 的 ports 注释（127.0.0.1:6379:6379），
-# 然后 REDIS_URL=redis://127.0.0.1:6379/0 python run.py
+# 然后 REDIS_URL=redis://127.0.0.1:6379/0 python3 run.py
 ```
 
 `compose` 里 Redis **没有挂 volume**：里面放的是缓存和限流计数，
@@ -1165,7 +1165,7 @@ npm run dev
 项目根目录：
 
 ```bash
-python run.py
+python3 run.py
 ```
 
 访问：

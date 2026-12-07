@@ -21,12 +21,12 @@ client with a deterministic fake:
 What is NOT measured here
 -------------------------
 Real LLM TTFT / generation latency / upstream error rate. Those numbers must
-come from running the production app (`python run.py`) with a valid
+come from running the production app (`python3 run.py`) with a valid
 `DASHSCOPE_API_KEY`. They are a separate benchmark and are reported separately.
 
 Usage
 -----
-    python -m uvicorn evaluation.performance.fake_app:app \
+    python3 -m uvicorn evaluation.performance.fake_app:app \
         --host 127.0.0.1 --port 8010
 
 Environment knobs (all optional):

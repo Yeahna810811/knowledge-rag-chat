@@ -1,12 +1,7 @@
 """Function Calling 工具层：把业务能力封装成 Agent 可调用的 Tool 节点。
 
-对应简历：
-  "将『混合 RAG 商品检索』与『订单状态查询』封装为 Tool 节点。
-   通过 Function Calling 机制，实现用户复杂意图（比价、查物流、售后政策）
-   的自动化多步拆解与动态路由，防止越权与无关工具调用。"
-
-工具定义按 OpenAI Function Calling 的 JSON Schema 写，方便以后直接把
-同一份 spec 交给真实大模型做 function calling；离线演示由 agent.py 里的
+工具定义按 OpenAI Function Calling 的 JSON Schema 编写，便于直接
+同一份 spec 交给真实大模型做 function calling；离线运行由 agent.py 里的
 规则化 Planner 扮演"模型选工具"这一步。
 """
 
@@ -119,7 +114,7 @@ class ToolBox:
             return {
                 "ok": False, "tool": "query_order",
                 "error": "订单号缺失或不存在，出于隐私与越权防护不执行查询",
-                "hint": "可提供演示订单号，例如 202611280001",
+                "hint": "可提供示例订单号，例如 202611280001",
             }
         return {"ok": True, "tool": "query_order", "order": ORDERS[oid]}
 

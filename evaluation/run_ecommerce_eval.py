@@ -1,17 +1,12 @@
 """电商场景 Benchmark 评测：检索 A/B + 端到端 Agent 质量。
 
-对应简历：
-  "通过 Benchmark 实验迭代，将商品检索 Hit@1 从 62.5% 跃升至 82.5%，MRR 达 0.8869"
-  "构建 100 题真实电商场景 Benchmark，自研 LLM-as-a-Judge 评测管线，
-   对 Agent 的『工具调用准确率』与回答的『忠实度、相关性、拒答』4 项指标量化打分"
-
 复现命令（零第三方依赖）：
-    python evaluation/build_ecommerce_benchmark.py
-    python evaluation/run_ecommerce_eval.py
+    python3 evaluation/build_ecommerce_benchmark.py
+    python3 evaluation/run_ecommerce_eval.py
 
-诚实说明：
+评测说明：
 - 生产环境里的 Judge 是一次真实 LLM 调用（JUDGE_PROMPT 见下）；
-  离线演示用 `OfflineJudge` 这个**确定性评分器**替代，判据全部可解释、可重跑。
+  离线运行用 `OfflineJudge` 这个**确定性评分器**替代，判据全部可解释、可重跑。
   这样断网也能复现，不会出现"分数每次不一样"。
 - 检索 A/B 的对照组是纯 BM25（不改写、不融合、不去重），
   实验组是查询改写 + BM25/稠密双路 + RRF + MMR，两组跑同一份 40 道题。
@@ -194,16 +189,15 @@ def write_report(ab: dict, e2e: dict, cases_count: int) -> None:
         "### Judge 口径",
         "",
         "生产环境的 LLM-as-a-Judge 用一次真实大模型调用打分（提示词见",
-        "`evaluation/run_ecommerce_eval.py` 的 `JUDGE_PROMPT`）。离线演示用",
+        "`evaluation/run_ecommerce_eval.py` 的 `JUDGE_PROMPT`）。离线运行用",
         "`OfflineJudge` 确定性评分器替代，判据是「答案是否带证据标记 / 意图是否匹配 /",
         "是否触发拒答」，全部可解释且每次重跑结果一致。",
         "",
         "### 关于数字口径",
         "",
         "- 本报告是**本机离线复现值**，随题库与检索参数可复现。",
-        "- 简历引用的是含真实 LLM 的正式评测快照：LLM 生成存在随机波动，",
-        "  且 Judge 由模型打分，因此与离线确定性版本会有小幅差异（通常离线版更高）。",
-        "- 面试时建议直接跑上面的复现命令，用**实测输出**讲，而不是背数字。",
+        "- 离线 Judge 与真实 LLM Judge 的评分维度不同，结果不应直接横向比较。",
+        "- 调整题库、语料或检索参数后，应重新运行评测并更新本报告。",
         "",
     ]
     if e2e["failed_cases"]:

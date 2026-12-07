@@ -202,7 +202,7 @@ async function ask(){
 
   try{
     const resp=await fetch('/api/ask/stream',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:q,session_id:'demo'})});
+      body:JSON.stringify({question:q,session_id:'web'})});
     if(resp.status===429){ b.textContent='⚠ 触发限流降级（429），请稍后再试。'; return; }
     const reader=resp.body.getReader(), dec=new TextDecoder();
     let buf='';

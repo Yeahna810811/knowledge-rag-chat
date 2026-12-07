@@ -3,7 +3,7 @@
 > 本模块是「电商智能导购与售后 Agent 平台」的**生产后端**：FastAPI + LangChain +
 > BGE/FAISS + Redis + MySQL + 真 SSE + 可靠性/可观测性。需要安装
 > `requirements.txt` 并配置 `DASHSCOPE_API_KEY` 才能运行。
-> 断网 / 无 API Key 的现场演示请使用仓库根目录的 `python demo.py`（`ecommerce_agent/`）。
+> 离线运行请使用仓库根目录的 `python3 serve.py`（`ecommerce_agent/`）。
 > 完整工程细节见 `docs/ENGINEERING.md`。
 
 `frontend/local_rag` 是项目核心的检索与问答后端模块。
@@ -225,7 +225,7 @@ DASHSCOPE_API_KEY=your_dashscope_api_key
 
 ```bash
 pip install -r frontend/local_rag/requirements.txt
-python run.py
+python3 run.py
 ```
 
 Web：
